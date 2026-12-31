@@ -1,0 +1,246 @@
+.fashion-main {
+  display: flex;
+  align-items: center;
+  min-height: 620px;
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 24px 0;
+}
+
+.fashion-title {
+  flex: 0 0 27%;
+  display: flex;
+  align-items: center;
+  padding: 0 40px 0 32px;
+}
+
+.title-content p {
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
+  color: var(--wine);
+  margin-bottom: 14px;
+}
+
+.title-content h1 {
+  font-size: 2.6rem;
+  line-height: 1.08;
+  color: var(--ink);
+  margin-bottom: 14px;
+}
+/* Small top label: "CURATED WITH ART" */
+.hero-eyebrow
+ {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: #5c3a38; /* Deep rose-brown for crisp readability */
+  margin-bottom: 12px;
+}
+
+/* Main Title: "Blooms Makeup" */
+.blooms-gold-title {
+  font-family: 'Cinzel', Georgia, serif;
+  font-weight: 700;
+  font-size: 3.5rem;
+  line-height: 1.1;
+  letter-spacing: 1px;
+  display: inline-block;
+
+  /* Rich Bronze-to-Gold Foil Gradient tuned for dusty pink */
+  background: linear-gradient(
+    135deg,
+    #410c47 0%,
+    #b8863b 25%,
+    #fff0b8 48%,
+    #9e6b24 72%,
+    #59114e 100%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+
+  /* Essential shadow to separate gold foil from the pink background */
+  filter: drop-shadow(0px 3px 6px rgba(45, 22, 20, 0.35));
+  
+  /* Subtle animated shine */
+  animation: goldShimmer 5s ease-in-out infinite;
+}
+
+/* Subtitle: "Make starts with you." */
+.hero-subtitle {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-style: italic;
+  font-size: 1.25rem;
+  color: #4a2c2a; /* Dark espresso-rose instead of harsh black */
+  margin-top: 12px;
+}
+
+@keyframes goldShimmer {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+
+
+.title-content span {
+  display: block;
+  font-size: 0.95rem;
+  color: var(--ink-soft);
+  font-style: italic;
+  font-family: var(--font-display);
+}
+
+.hero-container {
+  flex: 1;
+  display: flex;
+  padding-right: 32px;
+}
+
+.makeup-area {
+  position: relative;
+  width: 100%;
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.makeup-area > img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 12px;
+}
+
+/* Hotspots — Pinterest-style shoppable pins */
+.hotspot {
+  position: absolute;
+  width: 26px;
+  height: 26px;
+  cursor: pointer;
+  z-index: 2;
+  animation: pin-pulse 2.6s ease-in-out infinite;
+}
+
+.hotspot:hover,
+.hotspot:focus-within {
+  z-index: 20;
+}
+
+.foundation-hotspot  { top: 35%; left: 36%; }
+.blush-hotspot       { top: 66%; left: 54%; }
+.brush-hotspot       { top: 88%; left: 51%; }
+.lip-hotspot         { top: 38%; left: 49%; } /* Concealer / second tube */
+.lipgloss-hotspot    { top: 51%; left: 65%; }
+.platee-hotspot      { top: 66%; left: 41%; }
+.lipstick-hotspot    { top: 44%; left: 61%; }
+.highlighter-hotspot { top: 78%; left: 63%; }
+
+.hotspot::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--paper-soft);
+  border: 2px solid var(--wine);
+  box-shadow: var(--shadow-soft);
+}
+
+.hotspot::after {
+  content: '+';
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--wine);
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+@keyframes pin-pulse {
+  0%, 100% { filter: drop-shadow(0 0 0 rgba(122, 46, 57, 0.0)); }
+  50%      { filter: drop-shadow(0 0 6px rgba(122, 46, 57, 0.35)); }
+}
+
+/* Hover Popover Card */
+.makeup-area .card {
+  position: absolute;
+  top: 32px;
+  left: 50%;
+  transform: translate(-50%, 6px);
+  width: 136px;
+  background: var(--paper-soft);
+  border-radius: 10px;
+  box-shadow: var(--shadow-lift);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  z-index: 10;
+  overflow: hidden;
+}
+
+/* Open upward for items near bottom */
+.makeup-area .card--up {
+  top: auto;
+  bottom: 32px;
+  transform: translate(-50%, -6px);
+}
+
+.hotspot:hover .card,
+.hotspot:focus-within .card {
+  opacity: 1;
+  transform: translate(-50%, 0);
+  pointer-events: auto;
+}
+
+.makeup-area .card img {
+  width: 100%;
+  height: 85px;
+  object-fit: cover;
+  display: block;
+}
+
+.makeup-area .card-info {
+  padding: 8px 10px 10px;
+}
+
+.makeup-area .card-info p {
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  color: var(--ink);
+  margin-bottom: 3px;
+  line-height: 1.25;
+}
+
+.makeup-area .card-info .price {
+  font-size: 0.8rem;
+  color: var(--wine);
+  font-weight: 600;
+}
+
+@media (max-width: 900px) {
+  .fashion-main {
+    display: block;
+    min-height: unset;
+  }
+  .fashion-title {
+    width: 100%;
+    padding: 32px 24px;
+    justify-content: center;
+    text-align: center;
+  }
+  .title-content h1 { font-size: 2rem; }
+  .hero-container { padding: 0 16px; }
+  .hotspot { width: 22px; height: 22px; }
+  .makeup-area .card { width: 116px; }
+}
+
+@media (max-width: 560px) {
+  .title-content h1 { font-size: 1.6rem; }
+}
